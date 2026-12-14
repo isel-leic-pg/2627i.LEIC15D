@@ -44,7 +44,52 @@ fun Array<Paint>.mixAll (paint:Paint): Unit {
             this[i] = this[i].mix(paint)
 }
 
+
+// Função compare extensão de paint que recebe uma outra Paint
+// e compara as duas devolvendo um inteiro
+// Se a cor for igual as tintas são consideradas iguais e devolve zero
+// Se as cores e o valor forem diferentes vai devolver:
+//  - Negativo se o valor da Paint recebida for maior
+//  - Positivo se o valor da Paint recebida for menor
+// Se o valor for igual devolve negativo se a cor recebida for maior,
+// e positivo se cor recebida for menor
+
+fun Paint.compare(paint:Paint): Int {
+//    if (this.color == paint.color)
+      if (color == paint.color) return 0
+      if (value != paint.value) {
+          /*
+        if (value < paint.value) return -1
+        if (value > paint.value) return 1
+           */
+          /*
+          if (value < paint.value) return -1
+          else return 1
+           */
+          return  value-paint.value
+      }
+      if (color < paint.color) return -1
+      else return 1
+     // return color.ordinal - paint.color.ordinal
+}
+
+// Função extensão de Array<Paint> que recebe uma lista
+// com o mesmo tamanho e que compara ambos alterando
+// o valor do primeiro array pelo da lista se o valor da segunda
+// for maior ou igual
+// Devolve o número de paints que foram substituídas
+fun Array<Paint>.replaceBetterOrEqual(paints:List<Paint>):Int{
+    var counter = 0
+    for (i in this.indices)
+        if (this[i].compare(paints[i]) <= 0) {
+            this[i] = paints[i]
+            counter++
+        }
+    return counter
+}
+
 fun main() {
+    /*
     val p1 = Paint(10, Color.MAGENTA)
     val l1 = mutableListOf(Color.RED, Color.CYAN, Color.BLUE)
     val l2: List<Color> = l1
@@ -53,6 +98,28 @@ fun main() {
     pt(ex1)
     pt(l1+Color.BLUE)
     pt(l1)
+     */
+    /*
+    val p1 = Paint(10, Color.MAGENTA)
+    val p2 = Paint(0, Color.MAGENTA)
+    println(p1.compare(p2))
+    println(p1.compare(p2.copy(color = Color.BLUE)))
+    println(p1.compare(p2.copy(value= 11 ,color = Color.BLUE)))
+    println(p1.compare(p2.copy(value= 10 ,color = Color.BLUE)))
+    println(p1.compare(p2.copy(value= 10 ,color = Color.CYAN)))
+    */
+    val ar1 = arrayOf( Paint(10, Color.MAGENTA),
+        Paint(3, Color.BLUE),
+        Paint(0, Color.GREEN),
+        Paint(7, Color.YELLOW))
+    val ar2 = arrayOf( Paint(0, Color.MAGENTA),
+        Paint(1, Color.RED),
+        Paint(7, Color.BLUE),
+        Paint(7, Color.BLUE))
+
+    println(ar1.replaceBetterOrEqual(ar2.toList()))
+    println(ar1.toList())
 }
+
 
 
